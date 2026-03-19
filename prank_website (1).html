@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختراق النظام</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #020302;
+      color: #7CFF7C;
+      font-family: Consolas, "Courier New", monospace;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .panel {
+      width: min(94vw, 900px);
+      background: rgba(0, 10, 0, 0.92);
+      border: 1px solid rgba(124,255,124,0.22);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 5vw, 58px);
+      text-align: center;
+    }
+
+    .terminal {
+      background: #000;
+      border: 1px solid rgba(124,255,124,0.18);
+      border-radius: 12px;
+      min-height: 300px;
+      padding: 18px;
+      overflow: auto;
+    }
+
+    .line {
+      margin: 7px 0;
+    }
+
+    .bar {
+      height: 18px;
+      border: 1px solid rgba(124,255,124,0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    .fill {
+      width: 0%;
+      height: 100%;
+      background: #7cff7c;
+      transition: width 0.3s;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: black;
+      color: #7cff7c;
+      border: 1px solid #7cff7c;
+      cursor: pointer;
+    }
+
+    .reveal {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 30px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>⚠️ تم اكتشاف اختراق ⚠️</h1>
+
+    <div class="terminal" id="terminal"></div>
+
+    <div class="bar"><div class="fill" id="fill"></div></div>
+
+    <button onclick="startHack()">ابدأ الاختراق</button>
+
+    <div class="reveal" id="reveal">😂 انضحك عليك 😂</div>
+  </div>
+
+  <script>
+    const terminal = document.getElementById('terminal');
+    const fill = document.getElementById('fill');
+    const reveal = document.getElementById('reveal');
+
+    const steps = [
+      'جاري الاتصال بالخادم...',
+      'جاري اختراق النظام...',
+      'جاري سحب البيانات...',
+      'جاري الوصول إلى الصور...',
+      'تم العثور على ملفات سرية...',
+      'جاري تحميل البيانات...',
+      'تم الاختراق بنجاح'
+    ];
+
+    function startHack() {
+      terminal.innerHTML = '';
+      fill.style.width = '0%';
+      reveal.style.display = 'none';
+
+      steps.forEach((step, i) => {
+        setTimeout(() => {
+          const div = document.createElement('div');
+          div.className = 'line';
+          div.textContent = '> ' + step;
+          terminal.appendChild(div);
+          terminal.scrollTop = terminal.scrollHeight;
+
+          fill.style.width = ((i+1)/steps.length*100)+'%';
+
+          if (i === steps.length - 1) {
+            setTimeout(() => {
+              reveal.style.display = 'block';
+            }, 800);
+          }
+        }, i * 800);
+      });
+    }
+  </script>
+</body>
+</html>
